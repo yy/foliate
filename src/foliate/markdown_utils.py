@@ -24,6 +24,7 @@ MARKDOWN_EXTENSIONS = [
     "smarty",
     "sane_lists",
     "foliate.breakless_lists",
+    "foliate.demote_headings",
     "toc",
     "foliate.obsidian_image_size",
 ]

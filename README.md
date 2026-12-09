@@ -27,6 +27,7 @@ uvx foliate deploy  # Deploy to GitHub Pages
 - **Incremental builds** - Only rebuilds changed files (auto-rebuilds on config/template changes)
 - **Watch mode** - Auto-rebuild on file changes
 - **Works with any markdown** - Obsidian, Logseq, or plain markdown files
+- **One title per page** - Body headings start at `<h2>` under the page title; a body that uses `#` is shifted down one level
 - **Obsidian syntax** - Supports `![alt|width](url)` image sizing, callouts (including foldable ones), `==highlights==`, and `%%comments%%`
 - **Mermaid diagrams** - ```` ```mermaid ```` blocks become static SVG at build time (needs `node`)
 - **Quarto support** - Preprocess `.qmd` files (optional)

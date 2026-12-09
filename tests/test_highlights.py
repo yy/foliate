@@ -35,7 +35,7 @@ def test_code_and_math_are_untouched():
 
 def test_setext_heading_is_not_a_highlight():
     soup = _soup("Title\n=====\n\nBody.")
-    assert soup.h1.get_text().startswith("Title")
+    assert soup.h2.get_text().startswith("Title")
     assert soup.mark is None
 
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Body headings stay below the page title: when a page body uses `#` (or a setext `===` heading), every heading on that page moves down one level, so `#` renders as `<h2>`, `##` as `<h3>`, and so on, and the table of contents and heading anchors follow. Pages that start at `##` are unchanged. Bump the build schema so cached pages re-render.
+
 ## 0.13.0 - 2026-11-26
 
 ### Added

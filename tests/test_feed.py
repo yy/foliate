@@ -460,7 +460,7 @@ class TestCreateFeedItems:
 
         assert len(items) == 1
         assert "Rendered body text." in items[0].content
-        assert "<h1" in items[0].content
+        assert "<h2" in items[0].content
 
 
 class TestGenerateFeed:

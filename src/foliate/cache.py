@@ -18,7 +18,9 @@ SOURCE_VISIBILITY_CACHE_KEY = "__source_visibility__"
 # 4: floating TOC controls changed the default page template and stylesheet.
 # 5: ```mermaid fences render to inline SVG (Pele); stylesheet themes them.
 # 6: Obsidian callouts; lists and $$ math inside blockquotes render correctly.
-BUILD_SCHEMA_VERSION = 7
+# 7: Obsidian highlights render; %% comments are stripped.
+# 8: a body with an h1 has all its headings demoted one level.
+BUILD_SCHEMA_VERSION = 8
 SOURCE_VISIBILITY_CACHE_VERSION = 1
 GLOBAL_CACHE_KEYS = frozenset(
     {
