@@ -337,6 +337,8 @@ class BuildConfig:
     new_page_window: int = 30  # Days within which a page is considered "new"
     floating_toc: bool = False  # Floating table of contents on wide viewports
     foldable_headings: bool = False  # Collapsible h2 sections, initially expanded
+    # Date pages without updated/modified by file mtime; false uses the publish date
+    mtime_updates: bool = True
 
 
 @dataclass
@@ -531,6 +533,11 @@ class Config:
                 "foldable_headings": _require_bool_value(
                     section="build",
                     field_name="foldable_headings",
+                    config_path=config_path,
+                ),
+                "mtime_updates": _require_bool_value(
+                    section="build",
+                    field_name="mtime_updates",
                     config_path=config_path,
                 ),
             },

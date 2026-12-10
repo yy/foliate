@@ -224,6 +224,57 @@ class TestPageFromMarkdown:
 
         assert page.modified_at == datetime.fromtimestamp(file_mtime, tz=timezone.utc)
 
+    def test_modified_skips_file_mtime_when_mtime_updates_off(self, tmp_path):
+        file_mtime = 1710460800.0
+        md_file = tmp_path / "page.md"
+        md_file.write_text("Body")
+        os.utime(md_file, (file_mtime, file_mtime))
+
+        page = Page.from_markdown(
+            "notes/test",
+            {"date": "2020-06-07"},
+            "Body",
+            render_html=False,
+            file_path=md_file,
+            mtime_updates=False,
+        )
+
+        assert page.modified_at == datetime(2020, 6, 7, tzinfo=timezone.utc)
+        assert page.modified_display == "2020-06-07"
+        assert page.file_mtime == file_mtime
+
+    def test_explicit_updated_wins_when_mtime_updates_off(self, tmp_path):
+        md_file = tmp_path / "page.md"
+        md_file.write_text("Body")
+
+        page = Page.from_markdown(
+            "notes/test",
+            {"date": "2020-06-07", "updated": "2024-04-02"},
+            "Body",
+            render_html=False,
+            file_path=md_file,
+            mtime_updates=False,
+        )
+
+        assert page.modified_at == datetime(2024, 4, 2, tzinfo=timezone.utc)
+
+    def test_undated_page_still_uses_mtime_when_mtime_updates_off(self, tmp_path):
+        file_mtime = 1710460800.0
+        md_file = tmp_path / "page.md"
+        md_file.write_text("Body")
+        os.utime(md_file, (file_mtime, file_mtime))
+
+        page = Page.from_markdown(
+            "notes/test",
+            {},
+            "Body",
+            render_html=False,
+            file_path=md_file,
+            mtime_updates=False,
+        )
+
+        assert page.modified_at == datetime.fromtimestamp(file_mtime, tz=timezone.utc)
+
     def test_modified_falls_back_to_published_date(self):
         page = Page.from_markdown(
             "notes/test",

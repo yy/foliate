@@ -62,6 +62,12 @@ floating_toc = false
 # Add triangle buttons to fold h2 sections; sections start expanded
 foldable_headings = false
 
+# Date pages that lack an updated/modified field by their file modification time
+# (recent pages, feed, page header). Set false to use the publish date (date)
+# instead, so only an explicit updated field moves a page; fresh clones and
+# typo fixes then leave it in place. Pages with no date at all still use mtime.
+mtime_updates = true
+
 
 [visibility]
 # Foliate uses a two-tiered visibility system:

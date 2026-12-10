@@ -586,6 +586,7 @@ new_page_window = "soon"
             ("build", "slugify_urls"),
             ("build", "floating_toc"),
             ("build", "foldable_headings"),
+            ("build", "mtime_updates"),
             ("advanced", "quarto_enabled"),
             ("feed", "enabled"),
             ("feed", "full_content"),
@@ -603,6 +604,17 @@ new_page_window = "soon"
 
         with pytest.raises(TypeError, match=rf"\[{section}\]\.{field_name}.*boolean"):
             Config.load(config_path)
+
+    @pytest.mark.parametrize(("setting", "expected"), [("", True), ("false", False)])
+    def test_load_mtime_updates(self, tmp_path, setting, expected):
+        """mtime_updates defaults on and can be switched off."""
+        config_dir = tmp_path / ".foliate"
+        config_dir.mkdir()
+        config_path = config_dir / "config.toml"
+        line = f"mtime_updates = {setting}\n" if setting else ""
+        config_path.write_text(f"[build]\n{line}", encoding="utf-8")
+
+        assert Config.load(config_path).build.mtime_updates is expected
 
     def test_load_raises_on_invalid_deploy_target_type(self, tmp_path):
         """The deploy target must be a string before path expansion."""

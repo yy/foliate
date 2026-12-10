@@ -170,9 +170,13 @@ def _resolve_file_metadata(
 
 
 def _resolve_page_dates(
-    meta: Frontmatter, file_mtime: float | None
+    meta: Frontmatter, file_mtime: float | None, mtime_updates: bool = True
 ) -> ResolvedPageDates:
-    """Resolve published/modified timestamps and display values."""
+    """Resolve published/modified timestamps and display values.
+
+    Without an ``updated``/``modified`` field, the modified time falls back to the
+    file mtime, or straight to the publish date when ``mtime_updates`` is false.
+    """
     published = meta.get("published")
     date_value = meta.get("date")
     explicit_modified_at = _resolve_explicit_modified_at(
@@ -181,7 +185,8 @@ def _resolve_page_dates(
     published_at = _resolve_explicit_published_at(
         published, date_value
     ) or _file_mtime_to_utc(file_mtime)
-    modified_at = explicit_modified_at or _file_mtime_to_utc(file_mtime) or published_at
+    mtime_at = _file_mtime_to_utc(file_mtime) if mtime_updates else None
+    modified_at = explicit_modified_at or mtime_at or published_at
     updated_display = _format_date(explicit_modified_at)
     modified_display = _format_date(modified_at)
     return ResolvedPageDates(
@@ -227,6 +232,7 @@ class Page:
         file_path: Path | None = None,
         base_url: str = "/wiki/",
         slugify_urls: bool = False,
+        mtime_updates: bool = True,
     ) -> "Page":
         """Create a normalized page object from source markdown."""
         published = meta.get("published")
@@ -234,7 +240,9 @@ class Page:
         description = _resolve_description(meta, markdown_content)
         image = _resolve_image(meta, markdown_content)
         file_metadata = _resolve_file_metadata(file_path)
-        page_dates = _resolve_page_dates(meta, file_metadata.file_mtime)
+        page_dates = _resolve_page_dates(
+            meta, file_metadata.file_mtime, mtime_updates=mtime_updates
+        )
         html, toc = (
             render_markdown_with_toc(markdown_content, base_url, source=page_path)
             if render_html

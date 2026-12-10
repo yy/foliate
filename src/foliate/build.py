@@ -763,6 +763,7 @@ def process_single_md_file(
             file_path=md_file,
             base_url=content_base_url,
             slugify_urls=config.build.slugify_urls,
+            mtime_updates=config.build.mtime_updates,
         )
         return page, False
 
@@ -776,6 +777,7 @@ def process_single_md_file(
         file_path=md_file,
         base_url=content_base_url,
         slugify_urls=config.build.slugify_urls,
+        mtime_updates=config.build.mtime_updates,
     )
     render_page_to_file(page, build_dir, env, config, None, content_base_url)
     return page, True
