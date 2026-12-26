@@ -73,13 +73,18 @@ make publish
 
 ## Post-Release Verification
 
-1. Confirm the new version appears on PyPI.
-2. Install and smoke test in a fresh environment:
+Verify all three independently.
 
-   ```bash
-   uvx --from foliate==X.Y.Z foliate --version
-   uvx --from foliate==X.Y.Z foliate --help
-   ```
+1. Confirm the Git tag `vX.Y.Z` on `origin` points to the release commit.
+2. Confirm PyPI lists the wheel and source distribution for `X.Y.Z`.
+3. Confirm GitHub shows a published release for `vX.Y.Z`. Pushing the tag alone doesn't publish a GitHub Release.
+
+Then install and smoke test in a fresh environment:
+
+```bash
+uvx --from foliate==X.Y.Z foliate --version
+uvx --from foliate==X.Y.Z foliate --help
+```
 
 ## Recovery Notes
 
